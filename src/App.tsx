@@ -5,6 +5,7 @@ import { Login } from './pages/Login'
 import { Dashboard } from './pages/Dashboard'
 import { ComingSoon } from './pages/ComingSoon'
 import { Products } from './pages/Products'
+import { Stock } from './pages/Stock'
 
 export default function App() {
   return (
@@ -37,16 +38,7 @@ export default function App() {
           />
 
           <Route element={<RequireAuth role="owner" />}>
-            <Route
-              path="stock"
-              element={
-                <ComingSoon
-                  title="Stock in"
-                  intro="Record new stock as it arrives."
-                  note="Log deliveries and adjustments for each size and colour."
-                />
-              }
-            />
+            <Route path="stock" element={<Stock />} />
             <Route
               path="reports"
               element={

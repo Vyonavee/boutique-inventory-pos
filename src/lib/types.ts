@@ -19,3 +19,22 @@ export interface Product {
   active: boolean
   variants: Variant[]
 }
+
+export type MovementType = 'stock_in' | 'sale' | 'return' | 'adjustment'
+
+export interface Movement {
+  id: string
+  variant_id: string
+  type: MovementType
+  quantity: number
+  unit_cost: number | null
+  note: string | null
+  created_by: string | null
+  created_at: string
+  variants: {
+    size: string | null
+    colour: string | null
+    sku: string | null
+    products: { name: string } | null
+  } | null
+}
