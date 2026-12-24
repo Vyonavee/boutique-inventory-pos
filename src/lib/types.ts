@@ -38,3 +38,9 @@ export interface Movement {
     products: { name: string } | null
   } | null
 }
+
+export interface Customer {
+  id: string
+  name: string
+  phone: string | null
+}

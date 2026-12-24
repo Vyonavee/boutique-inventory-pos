@@ -6,6 +6,8 @@ import { Dashboard } from './pages/Dashboard'
 import { ComingSoon } from './pages/ComingSoon'
 import { Products } from './pages/Products'
 import { Stock } from './pages/Stock'
+import { Sell } from './pages/Sell'
+import { Customers } from './pages/Customers'
 
 export default function App() {
   return (
@@ -15,27 +17,9 @@ export default function App() {
       <Route element={<RequireAuth />}>
         <Route element={<Layout />}>
           <Route index element={<Dashboard />} />
-          <Route
-            path="sales"
-            element={
-              <ComingSoon
-                title="Sell"
-                intro="Ring up a sale at the till."
-                note="Search for an item, pick the size and colour, and take payment."
-              />
-            }
-          />
+          <Route path="sales" element={<Sell />} />
           <Route path="products" element={<Products />} />
-          <Route
-            path="customers"
-            element={
-              <ComingSoon
-                title="Customers"
-                intro="Who buys from you, and who owes you."
-                note="Keep customer details and credit balances here."
-              />
-            }
-          />
+          <Route path="customers" element={<Customers />} />
 
           <Route element={<RequireAuth role="owner" />}>
             <Route path="stock" element={<Stock />} />
