@@ -8,6 +8,7 @@ import { Products } from './pages/Products'
 import { Stock } from './pages/Stock'
 import { Sell } from './pages/Sell'
 import { Customers } from './pages/Customers'
+import { Reports } from './pages/Reports'
 
 export default function App() {
   return (
@@ -23,16 +24,7 @@ export default function App() {
 
           <Route element={<RequireAuth role="owner" />}>
             <Route path="stock" element={<Stock />} />
-            <Route
-              path="reports"
-              element={
-                <ComingSoon
-                  title="Reports"
-                  intro="How the shop is really doing."
-                  note="Sales, profit, best sellers and low stock will appear here."
-                />
-              }
-            />
+            <Route path="reports" element={<Reports />} />
             <Route
               path="staff"
               element={

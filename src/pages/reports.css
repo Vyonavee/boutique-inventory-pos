@@ -1,0 +1,277 @@
+.range-chips {
+  margin-bottom: 1rem;
+}
+
+.date-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.date-row .line-field {
+  width: 180px;
+}
+
+/* Headline numbers: one panel, divided by hairlines */
+.stats {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  margin-bottom: 1.75rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+}
+
+.stat {
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+  padding: 1.25rem 1.4rem;
+}
+
+.stat + .stat {
+  border-left: 1px solid var(--line);
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-main .stat-value {
+  font-size: 2.5rem;
+}
+
+.stat-sub {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.report-block {
+  margin-bottom: 1.75rem;
+}
+
+.report-block h2 {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.report-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2rem;
+}
+
+.report-note {
+  max-width: 62ch;
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.footnote {
+  margin-bottom: 1.75rem;
+}
+
+/* Chart */
+.chart {
+  margin: 0;
+  padding: 1rem 1.1rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+}
+
+.chart-peak {
+  margin-bottom: 0.6rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.chart-bars,
+.chart-axis {
+  display: flex;
+  gap: 4px;
+}
+
+.chart-col {
+  flex: 1;
+  min-width: 0;
+}
+
+.chart-track {
+  display: flex;
+  align-items: flex-end;
+  height: 150px;
+}
+
+.chart-bar {
+  width: 100%;
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+  background: var(--ink);
+  transition: background 0.15s;
+}
+
+.chart-col:hover .chart-bar {
+  background: var(--brass);
+}
+
+.chart-axis {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.chart-axis span {
+  flex: 1;
+  min-width: 0;
+  overflow: visible;
+  white-space: nowrap;
+}
+
+/* Bars with a label and a value */
+.split {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.split-row {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.split-bar {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--blush);
+}
+
+.split-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ink);
+}
+
+.split-value {
+  min-width: 5.5rem;
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Best sellers */
+.rank {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rank li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.rank-no {
+  color: var(--brass-deep);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.rank-name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rank-detail {
+  display: grid;
+  justify-items: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.rank-detail small {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Restocking and credit */
+.low-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+}
+
+.low-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.1rem;
+}
+
+.low-list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.low-name {
+  display: grid;
+  min-width: 0;
+}
+
+.low-name small {
+  color: var(--muted);
+}
+
+.restock-link {
+  margin-top: 0.9rem;
+}
+
+.owed-line {
+  font-size: 1.05rem;
+}
+
+@media (max-width: 860px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .stat + .stat {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .report-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .split-row {
+    grid-template-columns: 70px minmax(0, 1fr) auto;
+  }
+}
