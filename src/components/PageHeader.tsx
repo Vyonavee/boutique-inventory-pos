@@ -1,8 +1,21 @@
-export function PageHeader({ title, intro }: { title: string; intro?: string }) {
+import type { ReactNode } from 'react'
+
+export function PageHeader({
+  title,
+  intro,
+  action,
+}: {
+  title: string
+  intro?: string
+  action?: ReactNode
+}) {
   return (
     <header className="page-header">
-      <h1>{title}</h1>
-      {intro && <p>{intro}</p>}
+      <div>
+        <h1>{title}</h1>
+        {intro && <p>{intro}</p>}
+      </div>
+      {action}
     </header>
   )
 }
