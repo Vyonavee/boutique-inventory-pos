@@ -7,13 +7,10 @@ import { Dialog } from '../components/Dialog'
 import { DeliveryForm } from '../components/DeliveryForm'
 import { AdjustForm } from '../components/AdjustForm'
 import { formatWhen } from '../lib/format'
+import { PRODUCT_SELECT, normalizeProducts } from '../lib/products'
 import { sortVariants, variantLabel } from '../lib/stock'
 import type { Movement, MovementType, Product } from '../lib/types'
 import './stock.css'
-
-const PRODUCT_SELECT =
-  'id, name, category, image_url, buying_price, selling_price, active, ' +
-  'variants(id, product_id, size, colour, sku, stock_qty, low_stock_threshold, active)'
 
 const MOVE_SELECT =
   'id, variant_id, type, quantity, unit_cost, note, created_by, created_at, ' +
@@ -70,7 +67,7 @@ export function Stock() {
         setStatus('error')
         return
       }
-      const productRows = (prod.data ?? []) as unknown as Product[]
+      const productRows = normalizeProducts(prod.data)
       setProducts(
         productRows.map((p) => ({
           ...p,

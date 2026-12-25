@@ -26,6 +26,8 @@ export interface AuthState {
     password: string,
   ) => Promise<AuthResult>
   signOut: () => Promise<void>
+  resetPassword: (email: string) => Promise<AuthResult>
+  updatePassword: (password: string) => Promise<AuthResult>
 }
 
 export const AuthContext = createContext<AuthState | null>(null)

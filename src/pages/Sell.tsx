@@ -6,16 +6,13 @@ import { Dialog } from '../components/Dialog'
 import { VariantChooser } from '../components/VariantChooser'
 import { CustomerPicker } from '../components/CustomerPicker'
 import { formatKES } from '../lib/format'
+import { PRODUCT_SELECT, normalizeProducts } from '../lib/products'
 import { sortVariants, variantLabel } from '../lib/stock'
 import { METHOD_LABEL, receiptText, whatsappLink } from '../lib/receipt'
 import type { PayMethod, Receipt } from '../lib/receipt'
 import { SHOP_NAME } from '../brand'
 import type { Customer, Product, Variant } from '../lib/types'
 import './sell.css'
-
-const SELECT =
-  'id, name, category, image_url, buying_price, selling_price, active, ' +
-  'variants(id, product_id, size, colour, sku, stock_qty, low_stock_threshold, active)'
 
 interface CartLine {
   variantId: string
@@ -55,7 +52,7 @@ export function Sell() {
   useEffect(() => {
     let cancelled = false
     Promise.all([
-      supabase.from('products').select(SELECT).eq('active', true).order('name'),
+      supabase.from('products').select(PRODUCT_SELECT).eq('active', true).order('name'),
       supabase.from('customers').select('id, name, phone').order('name'),
     ]).then(([prod, cust]) => {
       if (cancelled) return
@@ -65,7 +62,7 @@ export function Sell() {
         setStatus('error')
         return
       }
-      const rows = (prod.data ?? []) as unknown as Product[]
+      const rows = normalizeProducts(prod.data)
       setProducts(
         rows
           .map((p) => ({

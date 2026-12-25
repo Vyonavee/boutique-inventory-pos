@@ -7,13 +7,10 @@ import { Dialog } from '../components/Dialog'
 import { ProductForm } from '../components/ProductForm'
 import { VariantForm } from '../components/VariantForm'
 import { formatKES } from '../lib/format'
+import { PRODUCT_SELECT, normalizeProducts } from '../lib/products'
 import { sortVariants, stockStatus, variantLabel } from '../lib/stock'
 import type { Product, Variant } from '../lib/types'
 import './products.css'
-
-const SELECT =
-  'id, name, category, image_url, buying_price, selling_price, active, ' +
-  'variants(id, product_id, size, colour, sku, stock_qty, low_stock_threshold, active)'
 
 type DialogState = { kind: 'new' } | { kind: 'edit'; product: Product } | null
 
@@ -40,7 +37,7 @@ export function Products() {
     let cancelled = false
     supabase
       .from('products')
-      .select(SELECT)
+      .select(PRODUCT_SELECT)
       .order('name')
       .then(({ data, error }) => {
         if (cancelled) return
@@ -49,7 +46,7 @@ export function Products() {
           setStatus('error')
           return
         }
-        const rows = (data ?? []) as unknown as Product[]
+        const rows = normalizeProducts(data)
         setProducts(
           rows.map((p) => ({
             ...p,

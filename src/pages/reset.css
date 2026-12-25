@@ -1,0 +1,16 @@
+.field-help {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.gate-card form {
+  display: grid;
+}
+
+.gate-card form h1 {
+  margin-bottom: 0.25rem;
+}
+
+a.btn {
+  justify-self: start;
+}

@@ -73,7 +73,6 @@ export function ProductForm({
     const row = {
       name: name.trim(),
       category: category.trim() || null,
-      buying_price: Number(buying) || 0,
       selling_price: Number(selling) || 0,
     }
 
@@ -97,8 +96,18 @@ export function ProductForm({
       productId = data.id
     }
 
-    // The product is saved at this point; a photo problem is reported, not fatal
+    // The buying price lives in its own owner-only table
     let warning: string | undefined
+    if (productId) {
+      const { error: costError } = await supabase
+        .from('product_costs')
+        .upsert({ product_id: productId, buying_price: Number(buying) || 0 })
+      if (costError) {
+        warning = `The product was saved, but its buying price was not: ${costError.message}`
+      }
+    }
+
+    // The product is saved at this point; a photo problem is reported, not fatal
     try {
       if (photo && productId) {
         const url = await uploadProductPhoto(productId, photo)
@@ -114,7 +123,8 @@ export function ProductForm({
         await deleteProductPhoto(product.image_url).catch(() => undefined)
       }
     } catch (err) {
-      warning = `The product was saved, but its photo did not upload: ${messageOf(err)}`
+      const photoWarning = `The product was saved, but its photo did not upload: ${messageOf(err)}`
+      warning = warning ? `${warning} ${photoWarning}` : photoWarning
     }
 
     setBusy(false)
