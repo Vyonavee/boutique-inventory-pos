@@ -1,6 +1,6 @@
 # Boutique Inventory & POS
 
-A stock, sales and credit tracker built for small boutiques in Nairobi. It replaces the notebook and the WhatsApp threads with one app that works on a phone at the till and on a laptop at home.
+A stock, sales and credit tracker built for small boutiques in Nairobi. It replaces the notebook and the WhatsApp threads with one app that works on a phone and a laptop at the till or at home.
 
 **Live app:** https://boutique-inventory-pos.vercel.app/
 
@@ -8,7 +8,7 @@ A stock, sales and credit tracker built for small boutiques in Nairobi. It repla
 
 ## Why I built it
 
-Boutique owners sell the same dress in several sizes and colours, give credit to regular customers, and take payment in cash and M-Pesa. Most track all of this in a notebook, so they lose sight of what is in stock, who owes them money and what they actually earn. This app tracks stock per size and colour, records every sale and repayment, and gives the owner a clear daily picture, while keeping costs and profit hidden from staff.
+Boutique owners sell the same clothes in several sizes and colours, give credit to regular customers, and take payment in cash and M-Pesa. Most track all of this in a notebook, so they lose sight of what is in stock, who owes them money and what they actually earn. This app tracks stock per size and colour, records every sale and repayment, and gives the owner a clear daily picture, while keeping costs and profit hidden from staff.
 
 ## Features
 
