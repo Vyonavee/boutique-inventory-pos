@@ -41,7 +41,7 @@ export function Dashboard() {
     <>
       <PageHeader
         title={title}
-        intro="Let's get the shop ready for its first sale."
+        intro="Let's get the shop ready for sales."
       />
       <ol className="steps">
         <li>
