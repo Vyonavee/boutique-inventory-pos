@@ -52,7 +52,7 @@ export function Login() {
             <p className="tag-sub">
               {isSignIn
                 ? 'Sign in to open the till and check stock.'
-                : 'The first account created becomes the owner. Everyone after is an attendant.'}
+                : 'The first account created becomes the owner. Accounts after that wait for the owner to approve them.'}
             </p>
 
             {!isSignIn && (

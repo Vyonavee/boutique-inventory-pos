@@ -3,12 +3,12 @@ import { RequireAuth } from './auth/RequireAuth'
 import { Layout } from './components/Layout'
 import { Login } from './pages/Login'
 import { Dashboard } from './pages/Dashboard'
-import { ComingSoon } from './pages/ComingSoon'
 import { Products } from './pages/Products'
 import { Stock } from './pages/Stock'
 import { Sell } from './pages/Sell'
 import { Customers } from './pages/Customers'
 import { Reports } from './pages/Reports'
+import { Staff } from './pages/Staff'
 
 export default function App() {
   return (
@@ -25,16 +25,7 @@ export default function App() {
           <Route element={<RequireAuth role="owner" />}>
             <Route path="stock" element={<Stock />} />
             <Route path="reports" element={<Reports />} />
-            <Route
-              path="staff"
-              element={
-                <ComingSoon
-                  title="Staff"
-                  intro="Who can use the till."
-                  note="Manage attendants and their access here."
-                />
-              }
-            />
+            <Route path="staff" element={<Staff />} />
           </Route>
         </Route>
       </Route>
